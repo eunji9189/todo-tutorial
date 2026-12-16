@@ -18,26 +18,52 @@
 
 ## 시작하기
 
+### 준비물
+
+- [Git](https://git-scm.com)
+- [bun](https://bun.sh) 1.3.6 이상 (이 저장소는 `bun.lock`을 사용합니다. npm, yarn, pnpm은 쓰지 않습니다.)
+- Node.js 20 이상 (Next.js 16이 필요로 합니다.)
+
+버전은 다음 명령으로 확인합니다.
+
 ```bash
+bun --version
+node --version
+```
+
+### 설치와 실행
+
+```bash
+git clone https://github.com/eunji9189/todo-tutorial.git
+cd todo-tutorial
 bun install
 bun dev
 ```
 
-개발 서버는 기본적으로 [http://localhost:3000](http://localhost:3000) 에서 열립니다.
+터미널에 `Ready`가 보이면 브라우저에서 [http://localhost:3000](http://localhost:3000) 을 엽니다. 서버를 끌 때는 `Ctrl+C`를 누릅니다.
 
-자주 쓰는 스크립트:
+3000번 포트를 이미 다른 프로그램이 쓰고 있으면 다른 포트를 지정합니다.
+
+```bash
+bun dev -p 3100
+```
+
+### 자주 쓰는 스크립트
 
 ```bash
 bun run build      # 프로덕션 빌드
-bun run start      # 빌드 결과 실행
+bun run start      # 빌드 결과 실행 (먼저 build가 필요)
 bun run lint       # ESLint
 bun run typecheck  # tsc --noEmit
+bun run test       # Vitest 한 번 실행
 bun run format     # Prettier 포맷팅
 ```
 
+처음 받은 뒤 `bun run typecheck`, `bun run lint`, `bun run test`, `bun run build`가 모두 오류 없이 끝나면 환경이 올바른 것입니다.
+
 ## 레슨별 시작 브랜치
 
-레슨마다 시작 시점의 코드를 `lesson/<레슨 이름>` 브랜치로 제공합니다. 레슨 본문이 안내하는 브랜치로 바꾼 뒤 따라가세요.
+레슨마다 시작 시점의 코드를 `lesson/<레슨 이름>` 브랜치로 제공합니다. 레슨 본문이 안내하는 브랜치로 바꾼 뒤 따라가세요. 브랜치를 바꾼 뒤에는 `bun install`을 다시 실행합니다.
 
 ```shell
 git checkout lesson/claude-md
